@@ -1,0 +1,247 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #f8f4ec;
+  --color-sand: #efe7d8;
+  --color-shell: #fffdf8;
+  --color-ink: #14150f;
+  --color-ink-soft: #2b2d22;
+  --color-muted: #636550;
+  --color-brass: #b08d4f;
+  --color-brass-soft: #e7d6b1;
+  --color-clay: #a65a3a;
+  --color-night: #12140f;
+  --color-night-soft: #1c1f17;
+  --font-sans: var(--font-cairo), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-cairo), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-instrument), Georgia, serif;
+  --radius-card: 1.75rem;
+  --shadow-lift: 0 18px 50px -24px rgba(20, 21, 15, 0.35);
+  --shadow-soft: 0 2px 12px -6px rgba(20, 21, 15, 0.2);
+}
+
+html[lang="en"] {
+  --font-display: var(--font-instrument), Georgia, serif;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--color-cream);
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overscroll-behavior-y: none;
+}
+
+::selection {
+  background: var(--color-brass);
+  color: #fff;
+}
+
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+.font-serif-display {
+  font-family: var(--font-serif);
+}
+
+.eyebrow {
+  font-size: 0.75rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+  font-weight: 700;
+}
+
+.card {
+  background: var(--color-shell);
+  border: 1px solid rgba(20, 21, 15, 0.07);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-soft);
+}
+
+.glass {
+  background: rgba(248, 244, 236, 0.82);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+}
+
+.glass-dark {
+  background: rgba(18, 20, 15, 0.9);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 0.8rem 1.35rem;
+  transition: transform 160ms ease, box-shadow 200ms ease, background 200ms ease, color 200ms ease;
+  min-height: 46px;
+}
+.btn:active {
+  transform: scale(0.975);
+}
+.btn-primary {
+  background: var(--color-ink);
+  color: #f8f4ec;
+  box-shadow: 0 10px 24px -14px rgba(20, 21, 15, 0.8);
+}
+.btn-primary:hover {
+  background: #000;
+}
+.btn-brass {
+  background: var(--color-brass);
+  color: #1a1508;
+  box-shadow: 0 12px 28px -16px rgba(176, 141, 79, 0.9);
+}
+.btn-ghost {
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(20, 21, 15, 0.12);
+  color: var(--color-ink);
+}
+.btn-ghost:hover {
+  background: #fff;
+}
+.btn-sm {
+  min-height: 38px;
+  padding: 0.5rem 0.95rem;
+  font-size: 0.8rem;
+}
+
+/* In the components layer so utilities (ps-9, w-28, text-xs...) can override it. */
+@layer components {
+  .field {
+    width: 100%;
+    border-radius: 1rem;
+    border: 1px solid rgba(20, 21, 15, 0.13);
+    background: #fff;
+    padding: 0.8rem 1rem;
+    font-size: 0.92rem;
+    color: var(--color-ink);
+    transition: border-color 160ms ease, box-shadow 160ms ease;
+    min-height: 46px;
+  }
+  .field:focus {
+    outline: none;
+    border-color: var(--color-brass);
+    box-shadow: 0 0 0 4px rgba(176, 141, 79, 0.14);
+  }
+  .field::placeholder {
+    color: #9a9c8b;
+  }
+}
+
+.label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--color-ink-soft);
+  margin-bottom: 0.4rem;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border-radius: 999px;
+  padding: 0.3rem 0.7rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: var(--color-sand);
+  color: var(--color-ink-soft);
+}
+
+.hairline {
+  border-color: rgba(20, 21, 15, 0.08);
+}
+
+.hero-mesh {
+  background:
+    radial-gradient(1100px 520px at 82% -10%, rgba(176, 141, 79, 0.38), transparent 62%),
+    radial-gradient(760px 420px at 6% 8%, rgba(166, 90, 58, 0.22), transparent 60%),
+    linear-gradient(168deg, #12140f 0%, #1b1e16 52%, #24271c 100%);
+}
+
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.5;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.snap-x-mandatory {
+  scroll-snap-type: x mandatory;
+}
+.snap-start-item {
+  scroll-snap-align: start;
+}
+
+@keyframes shimmer {
+  0% { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, #ece5d7 25%, #f6f1e7 50%, #ece5d7 75%);
+  background-size: 800px 100%;
+  animation: shimmer 1.6s infinite linear;
+}
+
+.bottom-safe {
+  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 0.5rem);
+}
+
+.tap-target {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+input[type="range"] {
+  accent-color: var(--color-brass);
+}
+
+/* Keyboard focus: visible ring on every interactive element (fields keep their own style) */
+:where(a, button, summary, [role="button"], [role="tab"], select, input[type="checkbox"], input[type="radio"], input[type="range"]):focus-visible {
+  outline: 2px solid var(--color-brass);
+  outline-offset: 3px;
+}
+
+/* Respect users who ask for less motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,35 @@
+import puppeteer from 'puppeteer-core';
+const BASE = 'https://riwaq-two.vercel.app';
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const b = await puppeteer.launch({ executablePath: '/usr/bin/google-chrome', headless: 'new', args: ['--no-sandbox'] });
+const ctx = await b.createBrowserContext();
+const p = await ctx.newPage();
+await p.setViewport({ width: 390, height: 844, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+await p.goto(BASE + '/');
+await p.evaluate(() => { document.cookie = 'riwaq_locale=en; path=/'; });
+await p.goto(BASE + '/login', { waitUntil: 'load' });
+await p.waitForSelector('#email');
+await p.click('#email');
+await p.keyboard.down('Control'); await p.keyboard.press('KeyA'); await p.keyboard.up('Control');
+await p.keyboard.press('Backspace');
+await p.type('#email', 'admin@riwaq.app', { delay: 5 });
+await p.click('#password');
+await p.type('#password', 'Riwaq@2026', { delay: 5 });
+await p.evaluate(() => [...document.querySelectorAll('button')].find((x) => x.type === 'submit').click());
+await sleep(4000);
+await p.goto(BASE + '/app/admin/billing', { waitUntil: 'load' });
+await sleep(1500);
+const geo = await p.evaluate(() => {
+  const h2 = [...document.querySelectorAll('h2')].find((h) => /Receipts/i.test(h.textContent));
+  const card = h2.parentElement.querySelectorAll('.card')[0];
+  const spans = [...card.querySelectorAll('span')].map((s) => ({ t: s.textContent, w: Math.round(s.getBoundingClientRect().width), sw: Math.round(s.scrollWidth) }));
+  return { cardH: Math.round(card.getBoundingClientRect().height), spans, text: card.innerText.replace(/\n+/g, ' | ') };
+});
+console.log('EN', JSON.stringify(geo));
+await p.evaluate(() => {
+  const h2 = [...document.querySelectorAll('h2')].find((h) => /Receipts/i.test(h.textContent));
+  window.scrollTo(0, h2.getBoundingClientRect().top + window.scrollY - 70);
+});
+await sleep(500);
+await p.screenshot({ path: '/downloads/riwaq-qa/r3-14-receipt-390-en.png' });
+await b.close();
