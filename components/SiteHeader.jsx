@@ -46,21 +46,21 @@ export default async function SiteHeader({ tone = 'light' }) {
           <LocaleSwitch locale={locale} tone={dark ? 'dark' : 'light'} />
           {user ? (
             <>
-              <Link href="/app" className="btn btn-sm btn-brass">
+              <Link href="/app" className="hdr-btn hdr-solid-dark">
                 {t(locale, 'open_app')}
               </Link>
               <form action={logoutAction} className="hidden sm:block">
-                <button className={`tap-target rounded-full px-3 text-xs font-bold ${dark ? 'text-cream/70' : 'text-muted'}`}>
+                <button className={`hdr-btn ${dark ? 'hdr-line-dark' : 'hdr-line-light'}`}>
                   {t(locale, 'logout')}
                 </button>
               </form>
             </>
           ) : (
             <>
-              <Link href="/login" className={`hidden text-sm font-bold sm:block ${dark ? 'text-cream/80' : 'text-ink-soft'}`}>
+              <Link href="/login" className={`hdr-btn hidden sm:inline-flex ${dark ? 'hdr-line-dark' : 'hdr-line-light'}`}>
                 {t(locale, 'login')}
               </Link>
-              <Link href="/signup" className="btn btn-sm btn-primary">
+              <Link href="/signup" className={`hdr-btn ${dark ? 'hdr-solid-dark' : 'hdr-solid-light'}`}>
                 {t(locale, 'signup')}
               </Link>
             </>

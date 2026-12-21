@@ -125,6 +125,68 @@ body {
   font-size: 0.8rem;
 }
 
+/* Header actions: one shared pill shape/height so language, login and sign-up line up.
+   44px on touch screens, 40px from sm up. Variants are tuned per header tone for contrast. */
+@layer components {
+  .hdr-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    min-height: 44px;
+    padding: 0 1.05rem;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    font-size: 0.85rem;
+    font-weight: 700;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background 160ms ease, color 160ms ease, border-color 160ms ease, transform 160ms ease, box-shadow 200ms ease;
+  }
+  @media (min-width: 640px) {
+    .hdr-btn {
+      min-height: 40px;
+    }
+  }
+  .hdr-btn:active {
+    transform: scale(0.97);
+  }
+  .hdr-solid-dark {
+    background: var(--color-brass);
+    color: #1a1508;
+    box-shadow: 0 8px 22px -12px rgba(176, 141, 79, 0.95);
+  }
+  .hdr-solid-dark:hover {
+    background: #c29f5d;
+  }
+  .hdr-solid-light {
+    background: var(--color-ink);
+    color: #f8f4ec;
+  }
+  .hdr-solid-light:hover {
+    background: #000;
+  }
+  .hdr-line-dark {
+    color: #f8f4ec;
+    border-color: rgba(248, 244, 236, 0.28);
+    background: rgba(248, 244, 236, 0.06);
+  }
+  .hdr-line-dark:hover {
+    background: rgba(248, 244, 236, 0.16);
+    border-color: rgba(248, 244, 236, 0.45);
+  }
+  .hdr-line-light {
+    color: var(--color-ink-soft);
+    border-color: rgba(20, 21, 15, 0.16);
+    background: rgba(255, 255, 255, 0.7);
+  }
+  .hdr-line-light:hover {
+    background: #fff;
+    border-color: rgba(20, 21, 15, 0.3);
+  }
+}
+
 /* In the components layer so utilities (ps-9, w-28, text-xs...) can override it. */
 @layer components {
   .field {

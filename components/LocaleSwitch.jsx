@@ -2,12 +2,14 @@
 
 import { useTransition } from 'react';
 import { useRouter } from 'next/navigation';
+import { Globe } from 'lucide-react';
 import { setLocaleAction } from '@/lib/actions';
 
 export default function LocaleSwitch({ locale, tone = 'light' }) {
   const router = useRouter();
   const [pending, start] = useTransition();
   const next = locale === 'ar' ? 'en' : 'ar';
+  const dark = tone === 'dark';
   return (
     <button
       type="button"
@@ -18,13 +20,10 @@ export default function LocaleSwitch({ locale, tone = 'light' }) {
           router.refresh();
         })
       }
-      className={`tap-target inline-flex items-center gap-1.5 rounded-full px-3 text-xs font-bold transition ${
-        tone === 'dark'
-          ? 'bg-white/10 text-cream hover:bg-white/20'
-          : 'border border-ink/10 bg-white/70 text-ink-soft hover:bg-white'
-      } ${pending ? 'opacity-50' : ''}`}
+      className={`hdr-btn ${dark ? 'hdr-line-dark' : 'hdr-line-light'} ${pending ? 'opacity-50' : ''}`}
     >
-      <span className="text-[0.95rem] leading-none">{locale === 'ar' ? 'EN' : 'ع'}</span>
+      <Globe size={15} aria-hidden="true" />
+      <span className="sm:hidden">{locale === 'ar' ? 'EN' : 'ع'}</span>
       <span className="hidden sm:inline">{locale === 'ar' ? 'English' : 'العربية'}</span>
     </button>
   );
